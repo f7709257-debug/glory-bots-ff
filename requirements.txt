@@ -1,5 +1,6 @@
 
 aiohttp>=3.9
+aiohttp_socks>=0.8.4
 httpx>=0.27
 pycryptodome>=3.20
 protobuf==5.26.0
@@ -8,4 +9,3 @@ PyJWT>=2.8
 # psutil is OPTIONAL. CPU sampling falls back to /proc when it is absent,
 # which keeps Termux and minimal hosts working without a C-extension build.
 pytest>=8
-
