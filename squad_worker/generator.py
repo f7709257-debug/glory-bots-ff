@@ -675,16 +675,17 @@ async def _msdk_post(url: str, payload: str, headers: Dict[str, str], *,
             if _proxy_url and _proxy_url.startswith("socks"):
                 try:
                     from aiohttp_socks import ProxyConnector
-                    connector = ProxyConnector.from_url(_proxy_url, **connector_kwargs)
+                    connector = ProxyConnector.from_url(_proxy_url, rdns=True, **connector_kwargs)
                 except ImportError:
                     connector = aiohttp.TCPConnector(**connector_kwargs)
                     _proxy_url = None
             else:
                 connector = aiohttp.TCPConnector(**connector_kwargs)
+            _http_proxy = _proxy_url if (_proxy_url and not _proxy_url.startswith("socks")) else None
             async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
                 async with session.post(
-                    url, headers=headers, data=payload, ssl=_ssl_context(),
-                    proxy=_proxy_url if _proxy_url and not _proxy_url.startswith("socks") else None
+                    url, headers=headers, data=payload, ssl=False,
+                    proxy=_http_proxy
                 ) as response:
                     status = response.status
                     text = await response.text()
