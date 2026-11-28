@@ -1,0 +1,11 @@
+
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+token.json
+state.db
+logs/
+*.log
+
