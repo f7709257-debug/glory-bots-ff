@@ -1,0 +1,16 @@
+
+services:
+  glory-bot:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      PORT: "${PORT:-8000}"
+      GLORY_DATA_DIR: /app/data
+    volumes:
+      - glory-data:/app/data
+
+volumes:
+  glory-data:
+
