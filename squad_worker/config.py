@@ -256,6 +256,7 @@ MATCH_UDP_DEBUG_FRAMES = env_int("GLORY_MATCH_UDP_DEBUG_FRAMES", 12)
 # default on the dedicated aiohttp connector.  All values below are clamped so
 # a bad environment cannot turn a bounded retry loop into a hang.
 FORCE_IPV4 = env_bool("GLORY_FORCE_IPV4", True)
+MSDK_PROXY = env_str("GLORY_PROXY", "")  # e.g. http://user:pass@host:port
 MSDK_HOST_ATTEMPTS = max(1, min(env_int("GLORY_MSDK_HOST_ATTEMPTS", 2), 5))
 MSDK_BACKOFF = max(0.0, min(env_float("GLORY_MSDK_BACKOFF", 0.5), 5.0))
 MSDK_DNS_TTL = max(30.0, min(env_float("GLORY_MSDK_DNS_TTL", 300.0), 86400.0))
