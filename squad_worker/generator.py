@@ -671,10 +671,20 @@ async def _msdk_post(url: str, payload: str, headers: Dict[str, str], *,
             }
             if config.FORCE_IPV4:
                 connector_kwargs["family"] = socket.AF_INET
-            connector = aiohttp.TCPConnector(**connector_kwargs)
+            _proxy_url = config.MSDK_PROXY if config.MSDK_PROXY else None
+            if _proxy_url and _proxy_url.startswith("socks"):
+                try:
+                    from aiohttp_socks import ProxyConnector
+                    connector = ProxyConnector.from_url(_proxy_url, **connector_kwargs)
+                except ImportError:
+                    connector = aiohttp.TCPConnector(**connector_kwargs)
+                    _proxy_url = None
+            else:
+                connector = aiohttp.TCPConnector(**connector_kwargs)
             async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
                 async with session.post(
-                    url, headers=headers, data=payload, ssl=_ssl_context()
+                    url, headers=headers, data=payload, ssl=_ssl_context(),
+                    proxy=_proxy_url if _proxy_url and not _proxy_url.startswith("socks") else None
                 ) as response:
                     status = response.status
                     text = await response.text()
