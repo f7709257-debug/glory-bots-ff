@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 """Stable per-account device identities.
 
@@ -8,7 +9,6 @@ vary per account; everything else stays byte-for-byte stable.  IDs are
 CS-style UUID4 values generated once, then persisted in SQLite so every
 refresh of an account reuses exactly the same device identity.
 """
-from __future__ import annotations
 
 import copy
 import json
@@ -181,7 +181,6 @@ class DeviceIdentity:
 Loads the squad from the shared DB, runs :class:`SquadPipeline`, installs a
 SIGTERM handler and writes a 5-second heartbeat with portable CPU usage.
 """
-from __future__ import annotations
 
 import argparse
 import asyncio
@@ -342,7 +341,6 @@ from the server side.  This module reproduces that lobby traffic.
 All calls are best-effort: a failure is logged and skipped, never raised,
 because the match is already over and nothing downstream depends on a reply.
 """
-from __future__ import annotations
 
 import threading
 from typing import Optional
@@ -530,7 +528,6 @@ a fresh UDP socket, fresh RUDP counters, a fresh field mask, fresh movement and
 plane state.  The threaded reference engine was rewritten on asyncio; no team
 or coordinator code from that folder is used here.
 """
-from __future__ import annotations
 
 import asyncio
 import math
