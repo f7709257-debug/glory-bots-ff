@@ -1,3 +1,4 @@
+from __future__ import annotations
 
 """Clash-Squad match engine (async port of ``canonical CS client``).
 
@@ -6,7 +7,6 @@ fresh :class:`MoveState`, fresh RUDP ACK bookkeeping and a fresh Homer caster;
 there is no module-level match state and no thread-per-match.  Only standard
 library helpers from :mod:`squad_worker.match_common` are used for TEA/CRC7.
 """
-from __future__ import annotations
 
 import asyncio
 import collections
@@ -1157,7 +1157,6 @@ before match-found is a genuine socket failure and lands at TEAM_FAILED, as
 does any other fatal error or the local safety timeout.  No fake match stage is
 ever emitted.
 """
-from __future__ import annotations
 
 import asyncio
 import importlib
